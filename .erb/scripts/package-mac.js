@@ -91,7 +91,7 @@ function createSteps(targetArch) {
         'never',
         '--mac',
         'zip',
-        '--arm64',
+        targetArch === 'x64' ? '--x64' : '--arm64',
       ],
     },
     {
@@ -99,33 +99,7 @@ function createSteps(targetArch) {
       command: 'npm',
       args: ['run', 'build:dll'],
     },
-  ].map((step) => {
-    if (step.command !== 'electron-builder') return step;
-
-    return {
-      ...step,
-      args:
-        targetArch === 'x64'
-          ? [
-              'electron-builder',
-              'build',
-              '--publish',
-              'never',
-              '--mac',
-              'zip',
-              '--x64',
-            ]
-          : [
-              'electron-builder',
-              'build',
-              '--publish',
-              'never',
-              '--mac',
-              'zip',
-              '--arm64',
-            ],
-    };
-  });
+  ];
 }
 
 function runStep(steps, index) {

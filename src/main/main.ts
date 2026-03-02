@@ -266,7 +266,6 @@ app
             sourceName: selectedSource.name,
           });
           callback({
-            audio: false,
             video: selectedSource,
           });
         } catch (error) {
