@@ -50,6 +50,8 @@ npm install
 npm run package:mac
 ```
 
+`npm run package:mac` prompts for the macOS target architecture, then builds only that version.
+
 Then open the generated `.app` from `release/build/`.
 
 On Apple Silicon, the main artifacts are:
